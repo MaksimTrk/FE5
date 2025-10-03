@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трохименко Максим ІК-33 Лаюораторна робота 5 Варіант 32</title>
+</head>
+<body>
+    <script src="script.js"></script>
+    <form id="myForm">
+        <label>ПІБ: <input type="text" id="name"></label><br>
+        <label>Група: <input type="text" id="group"></label><br>
+        <label>Телефон: <input type="text" id="phone"></label><br>
+        <label>ID-карта: <input type="text" id="idCard"></label><br>
+        <label>Факультет: <input type="text" id="faculty"></label><br>
+        <button type="button" onclick="validateForm()">Підтвердити</button>
+      </form>
+      <table border="1" id="outputTable" style="margin-top: 20px; display: none; border-collapse: collapse; ">
+        <tr>
+          <th>ПІБ</th>
+          <th>Група</th>
+          <th>Телефон</th>
+          <th>ID-карта</th>
+          <th>Факультет</th>
+        </tr>
+        <tr>
+          <td id="outputName"></td>
+          <td id="outputGroup"></td>
+          <td id="outputPhone"></td>
+          <td id="outputIdCard"></td>
+          <td id="outputFaculty"></td>
+        </tr>
+      </table>
+
+<table id="myTable" border="1" style="border-collapse: collapse; width: 300px; margin-top: 40px;">
+<script>
+  let tableHTML = '';
+  for (let i = 0; i < 6; i++) {
+    tableHTML += '<tr>';
+    for (let j = 0; j < 6; j++) {
+      let cellNumber = i * 6 + j + 1;
+      tableHTML += `<td id="cell-${cellNumber}" 
+                        onclick="changeColor(${cellNumber})"
+                        onmouseover="randomColor(${cellNumber})"
+                        ondblclick="changeColumnColor(${j})">${cellNumber}</td>`;
+    }
+    tableHTML += '</tr>';
+  }
+  document.write(tableHTML);
+</script>
+</table>
+
+<input type="color" id="colorPicker" style="display:none;" onchange="applyColor()">
+
+<script>
+function randomColor(cellNumber) {
+  if (cellNumber === 32) {
+      document.getElementById(`cell-${cellNumber}`).style.backgroundColor = 
+          '#' + Math.floor(Math.random()*16777215).toString(16);
+  }
+}
+
+let selectedCell = null;
+
+function changeColumnColor(col) {
+  for (let row = 0; row < 6; row++) {
+      let cell = document.getElementById(`cell-${row * 6 + col + 1}`);
+      cell.style.backgroundColor = '#' + Math.floor(Math.random() * 16777215).toString(16);
+  }
+}
+
+function changeColor(cellNumber) {
+  selectedCell = document.getElementById(`cell-${cellNumber}`);
+  const colorPicker = document.getElementById("colorPicker");
+  colorPicker.style.display = "block";
+  colorPicker.click(); 
+}
+
+function applyColor() {
+  const colorPicker = document.getElementById("colorPicker");
+  if (selectedCell) {
+      selectedCell.style.backgroundColor = colorPicker.value;
+  }
+  colorPicker.style.display = "none";
+}
+</script>
+
+</body>
+</html>
